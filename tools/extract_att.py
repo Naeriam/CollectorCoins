@@ -178,6 +178,31 @@ def norm_cost(cost):
     return items, copper
 
 
+def check_limits(rows):
+    """Warn when ATT has IDs above the scan limits hardcoded in the addon."""
+    limits = {}
+    for fname, var in (("Currencies.lua", "MAX_CURRENCY_ID"), ("Sources.lua", "MAX_SPECIES_ID"),
+                       ("Sources.lua", "MAX_DECOR_ID")):
+        src = io.open(os.path.join(ROOT, fname), encoding="utf-8").read()
+        limits[var] = (fname, int(re.search(r"local %s = (\d+)" % var, src).group(1)))
+    biggest = {"MAX_CURRENCY_ID": 0, "MAX_SPECIES_ID": 0, "MAX_DECOR_ID": 0}
+    for kind, id_, items in rows:
+        if kind == "p":
+            biggest["MAX_SPECIES_ID"] = max(biggest["MAX_SPECIES_ID"], id_)
+        elif kind == "d":
+            biggest["MAX_DECOR_ID"] = max(biggest["MAX_DECOR_ID"], id_)
+        for c in items:
+            if c[0] == "c":
+                biggest["MAX_CURRENCY_ID"] = max(biggest["MAX_CURRENCY_ID"], c[1])
+    ok = True
+    for var, (fname, limit) in limits.items():
+        print("  %s = %d, largest ID in ATT: %d" % (var, limit, biggest[var]))
+        if biggest[var] > limit * 0.9:
+            ok = False
+            print("  WARNING: raise %s in %s (IDs are near or above the limit)" % (var, fname))
+    return ok
+
+
 def att_version(att_dir):
     toc = io.open(os.path.join(att_dir, "AllTheThings.toc"), encoding="utf-8-sig").read()
     m = re.search(r"^## Version:\s*(\S+)", toc, re.M)
@@ -208,7 +233,7 @@ def main():
     print("collectibles with cost: %d, removed: %d, without NPC: %d" % (st.cost, st.removed, st.nonpc))
     for x in to_py(st.nonpcSample) or []:
         print("   e.g.", x)
-    rows, seen = [], set()
+    rows, seen, kept = [], set(), []
     for kind, id_, item_id, npc, map_id, cost, faction, req in to_py(api.result()):
         items, copper = norm_cost(cost)
         if not items and not copper:
@@ -217,6 +242,7 @@ def main():
         if key in seen:
             continue
         seen.add(key)
+        kept.append((kind, id_, items))
         costs = ",".join('{"%s",%d,%d}' % c for c in items)
         rows.append('{"%s",%d,%d,%d,%d,{%s},%d,%d,%d}' % (
             kind, id_, item_id or 0, npc, map_id or 0, costs, copper, faction or 0, req or 0))
@@ -239,6 +265,7 @@ def main():
         counts[r[2]] = counts.get(r[2], 0) + 1
     print("ATT %s -> Data/ATT.lua: %d rows %s (%d KB)" % (
         version, len(rows), counts, os.path.getsize(OUT_FILE) // 1024))
+    check_limits(kept)
 
 
 if __name__ == "__main__":

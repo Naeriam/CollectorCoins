@@ -3,7 +3,7 @@
 ## X-Curse-Project-ID: 1781890
 ## Title: Collector |cFF33CCFFCoins|r
 ## Author: Velhari-LosErrantes EU
-## Version: 0.1
+## Version: 0.2
 ## IconTexture: Interface\Icons\inv_misc_coin_17
 ## Notes: Shows which mounts, pets, toys and housing decor you can still buy with your Warband currencies, by expansion and vendor. Type /ccoins.
 ## SavedVariables: CollectorCoinsDB

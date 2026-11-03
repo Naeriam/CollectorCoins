@@ -11,7 +11,7 @@ local S = { offers = {}, done = false, running = false, progress = 0 }
 ns.Sources = S
 
 local MAX_SPECIES_ID = 6000
-local MAX_DECOR_ID = 30000
+local MAX_DECOR_ID = 60000
 local DECOR_GIVE_UP = 5000 -- stop after this many empty IDs in a row
 local DECOR = (Enum.HousingCatalogEntryType and Enum.HousingCatalogEntryType.Decor) or 1
 

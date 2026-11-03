@@ -14,7 +14,7 @@ Type `/ccoins` or use the addon compartment button.
 
 ## How the data stays up to date
 
-- Vendors and prices for every expansion come from [AllTheThings](https://github.com/ATTWoWAddon/AllTheThings) (MIT license), extracted with `tools/extract_att.py` for each release. ATT does not need to be installed.
+- Vendors and prices for every expansion come from [AllTheThings](https://github.com/ATTWoWAddon/AllTheThings) (MIT license) and are refreshed with each release. ATT does not need to be installed.
 - Mounts, pets and decor are also read from the game's own collection journals, which Blizzard updates every patch.
 - Every time you open a vendor, the addon learns what collectibles it sells and their exact price (fixes prices that changed).
 
