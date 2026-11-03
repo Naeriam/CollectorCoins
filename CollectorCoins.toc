@@ -1,0 +1,21 @@
+## Category: Utils by Naeriam
+## Interface: 120105
+## Title: Collector |cFF33CCFFCoins|r
+## Author: Velhari-LosErrantes EU
+## Version: 0.1
+## IconTexture: Interface\Icons\inv_misc_coin_17
+## Notes: Shows which mounts, pets, toys and housing decor you can still buy with your Warband currencies, by expansion and vendor. Type /ccoins.
+## SavedVariables: CollectorCoinsDB
+## AddonCompartmentFunc: CollectorCoins_OnCompartmentClick
+
+Locales.lua
+Core.lua
+Data\Vendors.lua
+Data\ATT.lua
+Collection.lua
+Currencies.lua
+Sources.lua
+Merchant.lua
+Model.lua
+UI.lua
+Minimap.lua
