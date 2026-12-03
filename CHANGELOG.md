@@ -1,4 +1,5 @@
-# Collector Coins 0.2
+# WoW Patch 12.1.7
 
-- Vendor data from AllTheThings 5.4.6
-- Fixed: newer housing decor (high IDs) was missing from the collections scan
+- Interface number updated
+- Vendor data updated (289 new, 0 updated)
+- Vendor data from AllTheThings 5.5.0

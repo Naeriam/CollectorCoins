@@ -1,5 +1,5 @@
 ## Category: Utils by Naeriam
-## Interface: 120105
+## Interface: 120107
 ## X-Curse-Project-ID: 1781890
 ## Title: Collector |cFF33CCFFCoins|r
 ## Author: Velhari-LosErrantes EU
