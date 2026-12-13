@@ -25,3 +25,9 @@ Log in with each alt once so their bags are counted.
 Collector Coins would not know half of the vendors without [AllTheThings](https://github.com/ATTWoWAddon/AllTheThings). Its team and contributors keep a huge, hand-curated database of everything you can collect in World of Warcraft, and share it under the MIT license. Many thanks to all of them!
 
 If you enjoy collecting, please download [AllTheThings on CurseForge](https://www.curseforge.com/wow/addons/all-the-things) too and support their work: it tracks every mount, pet, toy, transmog, achievement and much more, with where and how to get them.
+
+## Support
+
+If this addon has been useful to you, you can say thanks with a coffee! ☕
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/naeriam)
